@@ -23,6 +23,9 @@ def main() -> int:
     ap.add_argument("--seq-len", type=int, default=256)
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--max-batches", type=int, default=0, help="0 = whole validation set")
+    ap.add_argument("--skip-baselines", action="store_true",
+                    help="skip unigram/bigram fitting (they are O(train tokens); "
+                         "use for the multi-billion-token real corpus)")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
@@ -36,11 +39,6 @@ def main() -> int:
 
     model_loss = evaluate(model, val_stream, args.seq_len, args.batch_size, cap,
                           torch.device(args.device), "fp32")
-    train_tokens = train_stream.read(0, train_stream.total)
-    uni = UnigramModel(train_tokens, cfg.vocab_size)
-    bi, lam = BigramModel.fit(train_tokens, cfg.vocab_size)
-    uni_loss = baseline_val_loss(uni, val_stream, args.seq_len, args.batch_size, cap)
-    bi_loss = baseline_val_loss(bi, val_stream, args.seq_len, args.batch_size, cap)
 
     def row(name: str, loss: float) -> dict:
         r = {"name": name, "val_loss": loss, "perplexity": math.exp(loss)}
@@ -49,14 +47,23 @@ def main() -> int:
         return r
 
     rows = [row("uniform (knows nothing)", math.log(cfg.vocab_size)),
-            row("unigram", uni_loss), row(f"bigram (lam={lam})", bi_loss),
             row("transformer", model_loss)]
+    if not args.skip_baselines:
+        train_tokens = train_stream.read(0, train_stream.total)
+        uni = UnigramModel(train_tokens, cfg.vocab_size)
+        bi, lam = BigramModel.fit(train_tokens, cfg.vocab_size)
+        rows[1:1] = [
+            row("unigram", baseline_val_loss(uni, val_stream, args.seq_len, args.batch_size, cap)),
+            row(f"bigram (lam={lam})", baseline_val_loss(bi, val_stream, args.seq_len,
+                                                         args.batch_size, cap)),
+        ]
 
     print(f"\n{'model':<26}{'loss':>8}{'perplexity':>12}{'bits/byte':>11}")
     for r in rows:
         bpb = f"{r['bits_per_byte']:.3f}" if "bits_per_byte" in r else "-"
         print(f"{r['name']:<26}{r['val_loss']:>8.4f}{r['perplexity']:>12.1f}{bpb:>11}")
-    print(f"\nTransformer vs bigram: {(1 - model_loss / bi_loss) * 100:.1f}% lower loss")
+    if not args.skip_baselines:
+        print(f"\nTransformer vs bigram: {(1 - model_loss / bi_loss) * 100:.1f}% lower loss")
 
     info = {"checkpoint": str(args.checkpoint), "n_params": model.num_parameters(),
             "seq_len": args.seq_len, "val_tokens": meta["val"]["tokens"],

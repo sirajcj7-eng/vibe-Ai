@@ -7,6 +7,7 @@ Run on Kaggle (Internet on, no accelerator):
 from __future__ import annotations
 
 import argparse
+import json
 import random
 import time
 from collections import Counter, defaultdict
@@ -27,6 +28,7 @@ def main() -> int:
     ap.add_argument("--examples", type=int, default=8)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--plan", type=Path, default=ROOT / "data" / "commonpile_plan.yaml")
+    ap.add_argument("--out", type=Path, default=ROOT / "results" / "wikimedia-diag.json")
     args = ap.parse_args()
 
     info = load_plan(args.plan)["wikimedia"]
@@ -36,6 +38,7 @@ def main() -> int:
 
     kept_mb_per_shard: list[float] = []
     examples: list[tuple] = []
+    report: dict = {"shards": [], "bytes_per_token": BYTES_PER_TOKEN}
     for si in picks:
         t0 = time.time()
         bins: dict[int, Counter] = defaultdict(Counter)
@@ -66,10 +69,17 @@ def main() -> int:
         print("  wiki:", dict(wikis.most_common(6)))
         print("  namespace:", dict(namespaces.most_common(6)))
         print(f"  {'from doc':>9}{'docs':>8}{'kept':>8}{'MB':>7}{'wiki_flt':>9}{'short':>8}{'repl':>8}{'alpha':>7}")
+        bin_rows = []
         for b in sorted(bins):
             c = bins[b]
             print(f"  {b * args.bin:>9,}{c['docs']:>8,}{c['ok']:>8,}{c['kept_chars'] / 1e6:>7.1f}"
                   f"{c['wiki_filter']:>9,}{c['short']:>8,}{c['replacement_char']:>8,}{c['low_alpha']:>7,}")
+            bin_rows.append({"from_doc": b * args.bin, **dict(c)})
+        report["shards"].append({
+            "shard": si, "docs": total_docs, "kept": kept, "kept_mb": round(mb, 1),
+            "seconds": round(time.time() - t0, 1), "wiki": dict(wikis.most_common(6)),
+            "namespace": dict(namespaces.most_common(6)), "bins": bin_rows,
+        })
 
     avg = sum(kept_mb_per_shard) / len(kept_mb_per_shard)
     total_mb = avg * n_shards
@@ -78,6 +88,13 @@ def main() -> int:
     print("\nExamples of long documents with U+FFFD (title, context):")
     for title, ctx in examples:
         print(" ", repr(title), repr(ctx))
+
+    report["usable_mb_per_shard"] = avg
+    report["estimated_tokens_b"] = total_mb / BYTES_PER_TOKEN / 1000
+    report["examples"] = [{"title": t, "context": c} for t, c in examples]
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"\nSaved {args.out}")
     return 0
 
 

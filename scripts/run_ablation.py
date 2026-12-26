@@ -33,6 +33,7 @@ def main() -> int:
     ap.add_argument("--data-dir", type=Path, default=ROOT / "data" / "processed" / "poc")
     ap.add_argument("--steps", type=int, default=1500)
     ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--grad-accum", type=int, default=1)
     ap.add_argument("--seq-len", type=int, default=256)
     ap.add_argument("--warmup-steps", type=int, default=50)
     ap.add_argument("--precision", default="fp32")
@@ -51,8 +52,8 @@ def main() -> int:
 
     base_model = load_config(args.model_config)
     base_train = TrainConfig(
-        steps=args.steps, batch_size=args.batch_size, seq_len=args.seq_len,
-        warmup_steps=args.warmup_steps, precision=args.precision,
+        steps=args.steps, batch_size=args.batch_size, grad_accum=args.grad_accum,
+        seq_len=args.seq_len, warmup_steps=args.warmup_steps, precision=args.precision,
         eval_every=10**9, eval_batches=20, log_every=10**9, ckpt_every=10**9,
     )
     train_stream, meta = open_split(args.data_dir, "train")
