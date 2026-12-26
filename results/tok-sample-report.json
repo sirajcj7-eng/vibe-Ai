@@ -1,0 +1,301 @@
+{
+  "sample_mb": 300,
+  "sources": {
+    "cccc": {
+      "target_mb": 42.00000000000001,
+      "got_mb": 42.377414,
+      "docs": 4518,
+      "drops": {
+        "val_holdout": 32,
+        "short": 296,
+        "replacement_char": 2
+      },
+      "shards_used": 24,
+      "strata_mb": {
+        "-": 42.377414
+      }
+    },
+    "youtube": {
+      "target_mb": 18.0,
+      "got_mb": 18.164702,
+      "docs": 966,
+      "drops": {
+        "val_holdout": 3,
+        "short": 34,
+        "replacement_char": 5
+      },
+      "shards_used": 9,
+      "strata_mb": {
+        "-": 18.164702
+      }
+    },
+    "libretexts": {
+      "target_mb": 9.0,
+      "got_mb": 9.000667,
+      "docs": 848,
+      "drops": {
+        "low_alpha": 1,
+        "val_holdout": 1
+      },
+      "shards_used": 1,
+      "strata_mb": {
+        "-": 9.000667
+      }
+    },
+    "oercommons": {
+      "target_mb": 6.0,
+      "got_mb": 6.023967,
+      "docs": 902,
+      "drops": {
+        "short": 78,
+        "val_holdout": 8,
+        "replacement_char": 6
+      },
+      "shards_used": 1,
+      "strata_mb": {
+        "-": 6.023967
+      }
+    },
+    "pressbooks": {
+      "target_mb": 6.0,
+      "got_mb": 6.004343,
+      "docs": 2193,
+      "drops": {
+        "val_holdout": 13,
+        "low_alpha": 4,
+        "short": 7
+      },
+      "shards_used": 1,
+      "strata_mb": {
+        "-": 6.004343
+      }
+    },
+    "doab": {
+      "target_mb": 3.0,
+      "got_mb": 4.83874,
+      "docs": 453,
+      "drops": {
+        "short": 34,
+        "replacement_char": 2
+      },
+      "shards_used": 5,
+      "strata_mb": {
+        "-": 4.83874
+      }
+    },
+    "news": {
+      "target_mb": 4.5,
+      "got_mb": 4.501055,
+      "docs": 760,
+      "drops": {
+        "short": 8,
+        "val_holdout": 3
+      },
+      "shards_used": 1,
+      "strata_mb": {
+        "-": 4.501055
+      }
+    },
+    "foodista": {
+      "target_mb": 0.75,
+      "got_mb": 0.750054,
+      "docs": 330,
+      "drops": {
+        "short": 1
+      },
+      "shards_used": 1,
+      "strata_mb": {
+        "-": 0.750054
+      }
+    },
+    "public_domain_review": {
+      "target_mb": 0.75,
+      "got_mb": 0.754464,
+      "docs": 198,
+      "drops": {
+        "val_holdout": 1,
+        "short": 49
+      },
+      "shards_used": 1,
+      "strata_mb": {
+        "-": 0.754464
+      }
+    },
+    "stackexchange": {
+      "target_mb": 42.00000000000001,
+      "got_mb": 42.06506,
+      "docs": 14782,
+      "drops": {
+        "short": 421,
+        "val_holdout": 72,
+        "replacement_char": 6
+      },
+      "shards_used": 32,
+      "strata_mb": {
+        "stackoverflow.com": 14.751079,
+        "blender.stackexchange.com": 3.414294,
+        "diy.stackexchange.com": 3.412752,
+        "islam.stackexchange.com": 3.41328,
+        "math.stackexchange.com": 6.829997,
+        "sitecore.stackexchange.com": 3.414811,
+        "superuser.com": 3.413478,
+        "unix.stackexchange.com": 3.415369
+      }
+    },
+    "github_archive": {
+      "target_mb": 3.0,
+      "got_mb": 3.071933,
+      "docs": 1483,
+      "drops": {
+        "short": 793,
+        "val_holdout": 13,
+        "license": 13,
+        "replacement_char": 1
+      },
+      "shards_used": 19,
+      "strata_mb": {
+        "-": 3.071933
+      }
+    },
+    "ubuntu_irc": {
+      "target_mb": 3.0,
+      "got_mb": 3.263474,
+      "docs": 165,
+      "drops": {
+        "short": 34,
+        "val_holdout": 2
+      },
+      "shards_used": 3,
+      "strata_mb": {
+        "-": 3.263474
+      }
+    },
+    "wikimedia": {
+      "target_mb": 42.00000000000001,
+      "got_mb": 42.127748,
+      "docs": 10661,
+      "drops": {
+        "short": 494821,
+        "wiki_filter": 715162,
+        "low_alpha": 1400,
+        "replacement_char": 23407,
+        "val_holdout": 39
+      },
+      "shards_used": 24,
+      "strata_mb": {
+        "-": 42.127748
+      }
+    },
+    "pes2o": {
+      "target_mb": 18.0,
+      "got_mb": 18.520023,
+      "docs": 619,
+      "drops": {
+        "license": 1,
+        "replacement_char": 10,
+        "val_holdout": 4
+      },
+      "shards_used": 24,
+      "strata_mb": {
+        "-": 18.520023
+      }
+    },
+    "arxiv_papers": {
+      "target_mb": 9.0,
+      "got_mb": 9.529337,
+      "docs": 141,
+      "drops": {
+        "val_holdout": 2
+      },
+      "shards_used": 8,
+      "strata_mb": {
+        "-": 9.529337
+      }
+    },
+    "arxiv_abstracts": {
+      "target_mb": 3.0,
+      "got_mb": 3.001685,
+      "docs": 3075,
+      "drops": {
+        "short": 182,
+        "val_holdout": 21
+      },
+      "shards_used": 2,
+      "strata_mb": {
+        "-": 3.001685
+      }
+    },
+    "pubmed": {
+      "target_mb": 3.0,
+      "got_mb": 3.305956,
+      "docs": 86,
+      "drops": {},
+      "shards_used": 17,
+      "strata_mb": {
+        "-": 3.305956
+      }
+    },
+    "stackv2_edu": {
+      "target_mb": 45.0,
+      "got_mb": 47.089089,
+      "docs": 10889,
+      "drops": {
+        "license": 239,
+        "val_holdout": 55,
+        "short": 562,
+        "generated_or_vendor": 112,
+        "replacement_char": 2
+      },
+      "shards_used": 58,
+      "strata_mb": {
+        "C": 3.151756,
+        "C#": 1.388203,
+        "C++": 3.22744,
+        "Go": 2.28086,
+        "Java": 3.611887,
+        "JavaScript": 8.028534,
+        "Markdown": 0.937552,
+        "PHP": 1.831427,
+        "Python": 14.428483,
+        "Ruby": 0.977815,
+        "Rust": 2.250267,
+        "Shell": 0.906524,
+        "Swift": 0.462254,
+        "TypeScript": 3.606087
+      }
+    },
+    "pre_1929_books": {
+      "target_mb": 15.0,
+      "got_mb": 31.635531,
+      "docs": 38,
+      "drops": {
+        "val_holdout": 1
+      },
+      "shards_used": 24,
+      "strata_mb": {
+        "-": 31.635531
+      }
+    },
+    "project_gutenberg": {
+      "target_mb": 6.0,
+      "got_mb": 14.987661,
+      "docs": 21,
+      "drops": {},
+      "shards_used": 15,
+      "strata_mb": {
+        "-": 14.987661
+      }
+    },
+    "library_of_congress": {
+      "target_mb": 6.0,
+      "got_mb": 25.776025,
+      "docs": 30,
+      "drops": {},
+      "shards_used": 24,
+      "strata_mb": {
+        "-": 25.776025
+      }
+    }
+  },
+  "failures": {}
+}

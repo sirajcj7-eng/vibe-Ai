@@ -1,0 +1,291 @@
+{
+  "results": {
+    "8192": {
+      "seconds": 107.53306746482849,
+      "vocab": 8192,
+      "rows": {
+        "arxiv_abstracts": {
+          "bytes_per_token": 3.7844114528101804,
+          "tokens_per_word": 1.8396410456496293
+        },
+        "arxiv_papers": {
+          "bytes_per_token": 2.7974615365117987,
+          "tokens_per_word": 2.810493134583534
+        },
+        "cccc": {
+          "bytes_per_token": 3.1559381899967285,
+          "tokens_per_word": 2.1077317447423054
+        },
+        "doab": {
+          "bytes_per_token": 3.6292069083058744,
+          "tokens_per_word": 1.7963790745616721
+        },
+        "foodista": {
+          "bytes_per_token": 3.0713866614512026,
+          "tokens_per_word": 1.8807013241785189
+        },
+        "github_archive": {
+          "bytes_per_token": 2.9128435361424185,
+          "tokens_per_word": 2.7222151495862508
+        },
+        "library_of_congress": {
+          "bytes_per_token": 3.144185709891621,
+          "tokens_per_word": 1.7969421843630364
+        },
+        "libretexts": {
+          "bytes_per_token": 3.745079399946221,
+          "tokens_per_word": 1.6031268024650132
+        },
+        "news": {
+          "bytes_per_token": 3.864659026104233,
+          "tokens_per_word": 1.6951166271672695
+        },
+        "oercommons": {
+          "bytes_per_token": 3.6301182738723146,
+          "tokens_per_word": 1.7197017196264808
+        },
+        "pes2o": {
+          "bytes_per_token": 3.432464917915538,
+          "tokens_per_word": 1.9451880096355743
+        },
+        "pre_1929_books": {
+          "bytes_per_token": 3.7168377109497523,
+          "tokens_per_word": 1.504865039842512
+        },
+        "pressbooks": {
+          "bytes_per_token": 3.8511835889583894,
+          "tokens_per_word": 1.6593333622046107
+        },
+        "project_gutenberg": {
+          "bytes_per_token": 3.3560021183030733,
+          "tokens_per_word": 1.7477275150459262
+        },
+        "public_domain_review": {
+          "bytes_per_token": 3.5479104132994688,
+          "tokens_per_word": 1.823578947368421
+        },
+        "pubmed": {
+          "bytes_per_token": 2.902732263469016,
+          "tokens_per_word": 2.706487950948239
+        },
+        "stackexchange": {
+          "bytes_per_token": 3.2112516872292214,
+          "tokens_per_word": 1.8934540228308285
+        },
+        "stackv2_edu": {
+          "bytes_per_token": 2.760334793653009,
+          "tokens_per_word": 3.60465311255502
+        },
+        "ubuntu_irc": {
+          "bytes_per_token": 2.421347761928185,
+          "tokens_per_word": 2.666019723038187
+        },
+        "wikimedia": {
+          "bytes_per_token": 3.217484967164281,
+          "tokens_per_word": 1.9405961064523065
+        },
+        "youtube": {
+          "bytes_per_token": 4.004375343153737,
+          "tokens_per_word": 1.370779633724424
+        }
+      },
+      "roundtrip_failures": 0
+    },
+    "16384": {
+      "seconds": 113.99687552452087,
+      "vocab": 16384,
+      "rows": {
+        "arxiv_abstracts": {
+          "bytes_per_token": 4.212843820092079,
+          "tokens_per_word": 1.6525555989075302
+        },
+        "arxiv_papers": {
+          "bytes_per_token": 3.025632063381102,
+          "tokens_per_word": 2.5985467756584923
+        },
+        "cccc": {
+          "bytes_per_token": 3.44044308915003,
+          "tokens_per_word": 1.9334344254896652
+        },
+        "doab": {
+          "bytes_per_token": 4.017161255431673,
+          "tokens_per_word": 1.6228951074643316
+        },
+        "foodista": {
+          "bytes_per_token": 3.3613013698630136,
+          "tokens_per_word": 1.7184894556154977
+        },
+        "github_archive": {
+          "bytes_per_token": 3.1169680389671046,
+          "tokens_per_word": 2.543942287290473
+        },
+        "library_of_congress": {
+          "bytes_per_token": 3.363856774374634,
+          "tokens_per_word": 1.6795958676409628
+        },
+        "libretexts": {
+          "bytes_per_token": 4.087253759227571,
+          "tokens_per_word": 1.46891715491333
+        },
+        "news": {
+          "bytes_per_token": 4.320479598552155,
+          "tokens_per_word": 1.5162779094424348
+        },
+        "oercommons": {
+          "bytes_per_token": 4.00012856155688,
+          "tokens_per_word": 1.5606300002507962
+        },
+        "pes2o": {
+          "bytes_per_token": 3.7825022440505296,
+          "tokens_per_word": 1.765177961844156
+        },
+        "pre_1929_books": {
+          "bytes_per_token": 4.031984805318139,
+          "tokens_per_word": 1.3872421152478065
+        },
+        "pressbooks": {
+          "bytes_per_token": 4.276335745128914,
+          "tokens_per_word": 1.494362883085762
+        },
+        "project_gutenberg": {
+          "bytes_per_token": 3.6444541546268234,
+          "tokens_per_word": 1.6093980041604565
+        },
+        "public_domain_review": {
+          "bytes_per_token": 3.950805622214604,
+          "tokens_per_word": 1.6376140350877193
+        },
+        "pubmed": {
+          "bytes_per_token": 3.2328165890181078,
+          "tokens_per_word": 2.430144018251818
+        },
+        "stackexchange": {
+          "bytes_per_token": 3.45138830655112,
+          "tokens_per_word": 1.7617135150992016
+        },
+        "stackv2_edu": {
+          "bytes_per_token": 2.989443892679276,
+          "tokens_per_word": 3.3283947659969457
+        },
+        "ubuntu_irc": {
+          "bytes_per_token": 2.554805895785759,
+          "tokens_per_word": 2.526751993285774
+        },
+        "wikimedia": {
+          "bytes_per_token": 3.5540264459853224,
+          "tokens_per_word": 1.7568352106386147
+        },
+        "youtube": {
+          "bytes_per_token": 4.306298059318931,
+          "tokens_per_word": 1.2746716763612815
+        }
+      },
+      "roundtrip_failures": 0
+    },
+    "32768": {
+      "seconds": 116.90138816833496,
+      "vocab": 32768,
+      "rows": {
+        "arxiv_abstracts": {
+          "bytes_per_token": 4.548084520684118,
+          "tokens_per_word": 1.5307452204447913
+        },
+        "arxiv_papers": {
+          "bytes_per_token": 3.1914479866984746,
+          "tokens_per_word": 2.4635358230485656
+        },
+        "cccc": {
+          "bytes_per_token": 3.6773830410232153,
+          "tokens_per_word": 1.8088600054156512
+        },
+        "doab": {
+          "bytes_per_token": 4.306875488794801,
+          "tokens_per_word": 1.5137264507174495
+        },
+        "foodista": {
+          "bytes_per_token": 3.6467218824986456,
+          "tokens_per_word": 1.5839872486512996
+        },
+        "github_archive": {
+          "bytes_per_token": 3.3085326770189636,
+          "tokens_per_word": 2.396647570549544
+        },
+        "library_of_congress": {
+          "bytes_per_token": 3.5549918426422678,
+          "tokens_per_word": 1.5892919555551943
+        },
+        "libretexts": {
+          "bytes_per_token": 4.321987080306646,
+          "tokens_per_word": 1.3891381560972649
+        },
+        "news": {
+          "bytes_per_token": 4.6546651009239355,
+          "tokens_per_word": 1.4074154920793314
+        },
+        "oercommons": {
+          "bytes_per_token": 4.2804129384318195,
+          "tokens_per_word": 1.4584388767670688
+        },
+        "pes2o": {
+          "bytes_per_token": 4.066312321029302,
+          "tokens_per_word": 1.6419765809169253
+        },
+        "pre_1929_books": {
+          "bytes_per_token": 4.264296701026194,
+          "tokens_per_word": 1.3116674382977442
+        },
+        "pressbooks": {
+          "bytes_per_token": 4.601588324567057,
+          "tokens_per_word": 1.3887373146824882
+        },
+        "project_gutenberg": {
+          "bytes_per_token": 3.880570268189343,
+          "tokens_per_word": 1.5114730148791902
+        },
+        "public_domain_review": {
+          "bytes_per_token": 4.321552451485891,
+          "tokens_per_word": 1.497122807017544
+        },
+        "pubmed": {
+          "bytes_per_token": 3.4655679959743364,
+          "tokens_per_word": 2.2669328390132613
+        },
+        "stackexchange": {
+          "bytes_per_token": 3.6236141383981293,
+          "tokens_per_word": 1.6779814829275292
+        },
+        "stackv2_edu": {
+          "bytes_per_token": 3.1724230765558916,
+          "tokens_per_word": 3.136419438871755
+        },
+        "ubuntu_irc": {
+          "bytes_per_token": 2.65558240904579,
+          "tokens_per_word": 2.430864456567352
+        },
+        "wikimedia": {
+          "bytes_per_token": 3.8390360110239903,
+          "tokens_per_word": 1.6264079789609487
+        },
+        "youtube": {
+          "bytes_per_token": 4.507622579316028,
+          "tokens_per_word": 1.2177408533205758
+        }
+      },
+      "roundtrip_failures": 0
+    }
+  },
+  "summary": {
+    "8192": {
+      "tokens_per_1000_bytes": 310.8320806163482,
+      "embedding_share": 0.0908768193113241
+    },
+    "16384": {
+      "tokens_per_1000_bytes": 285.5927626379937,
+      "embedding_share": 0.1666124308493329
+    },
+    "32768": {
+      "tokens_per_1000_bytes": 268.4928476007619,
+      "embedding_share": 0.28563458856345886
+    }
+  }
+}
