@@ -140,19 +140,9 @@ def test_process_caps_a_dominant_stratum(tok, tmp_path):
     assert diy > so
     assert res.drops["stratum_full"] > 0
 
-    def test_collect_text_filters_stops_and_skips_validation_documents():
-      val_id = next(f"v{i}" for i in range(100_000) if is_val_doc(f"v{i}"))
-      docs = [make_doc(0), make_doc(1, license="GPL-3.0"), make_doc(2, text="short"),
-            {**make_doc(3), "id": val_id}, make_doc(4), make_doc(5), make_doc(6), make_doc(7)]
-      out = io.StringIO()
-      kept, chars, drops = collect_text("news", docs, 2000, out)
-      lines = out.getvalue().splitlines()
-      assert drops["license"] == 1 and drops["short"] == 1 and drops["val_holdout"] == 1
-      assert kept == len(lines) == 3 and chars == 3 * len(GOOD)  # stops at 2,000 characters
-      assert json.loads(lines[0])["text"] == GOOD
 
-
-      def test_collect_text_filters_stops_and_skips_validation_documents():import   io
+def test_collect_text_filters_stops_and_skips_validation_documents():
+    import io
     import json
 
     from vibe.corpus import collect_text
@@ -173,3 +163,18 @@ def test_process_caps_a_dominant_stratum(tok, tmp_path):
     assert drops["license"] == 1 and drops["short"] == 1 and drops["val_holdout"] == 1
     assert kept == len(lines) == 3 and chars == 3 * len(GOOD)  # stops at 2,000 characters
     assert json.loads(lines[0])["text"] == GOOD
+
+
+def test_process_stops_at_max_chars_and_ignores_dropped_documents(tok, tmp_path):
+    docs = [make_doc(i) for i in range(4)]                  # 900 characters each
+    tw, vw = writers(tmp_path)
+    res = process_documents("news", docs, tok, StratumBudget(10**9), tw, vw,
+                            max_chars=1800, val_permille=0)
+    assert res.docs_seen == 2 and res.docs_kept_train == 2
+
+    docs = [make_doc(i, text="too short") for i in range(20)] + [make_doc(i) for i in range(3)]
+    tw, vw = writers(tmp_path)
+    res = process_documents("news", docs, tok, StratumBudget(10**9), tw, vw,
+                            max_chars=1800, val_permille=0)
+    assert res.drops["short"] == 20      # filtered documents do not use up the quota
+    assert res.docs_seen == 22 and res.docs_kept_train == 2

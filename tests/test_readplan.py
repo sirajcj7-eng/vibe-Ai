@@ -3,7 +3,9 @@ from pathlib import Path
 import pytest
 
 from vibe.filters import CODE_LANGUAGE_TARGETS
-from vibe.readplan import ReadItem, allocate_with_rollover, load_plan, plan_reads
+from vibe.readplan import (
+    ReadItem, allocate_with_rollover, load_plan, plan_reads, stackexchange_shares,
+)
 from vibe.sources import SOURCES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +63,20 @@ def test_plan_reads_stackexchange_caps_stackoverflow_and_drops_excluded_sites():
     assert by["math.stackexchange.com"] == pytest.approx(433, abs=3)
     assert by["diy.stackexchange.com"] == pytest.approx(217, abs=3)
     assert sum(by.values()) == pytest.approx(1000, abs=5)
+
+
+def test_stackexchange_shares_mirror_the_read_plan():
+    strata = {"stackoverflow.com": list(range(31)), "math.stackexchange.com": [31, 32],
+              "es.stackoverflow.com": [33], "diy.stackexchange.com": [35]}
+    shares = stackexchange_shares(strata)
+    assert sum(shares.values()) == pytest.approx(1.0)
+    by = by_stratum(plan_reads("stackexchange", 1000, 36, strata))
+    assert set(shares) == set(by)                    # excluded sites get nothing
+    for site, share in shares.items():
+        assert share * 1000 == pytest.approx(by[site], abs=3)
+    assert stackexchange_shares({"stackoverflow.com": [0]}) == {"stackoverflow.com": 1.0}
+    assert stackexchange_shares({"math.stackexchange.com": [0]}) == {"math.stackexchange.com": 1.0}
+    assert stackexchange_shares(None) == {}
 
 
 def test_plan_reads_code_languages_are_renormalised():

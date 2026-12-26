@@ -154,11 +154,18 @@ def process_documents(
     blocklist: Callable[[str], bool] | None = None,
     val_permille: int = 5,
     max_docs: int | None = None,
+    max_chars: int | None = None,
 ) -> SourceResult:
-    """Filter, tokenize and write documents until the budget is reached."""
+    """Filter, tokenize and write documents until the budget is reached.
+
+    max_chars stops the intake once that many characters of accepted
+    documents (train or validation) have been read, so a source can be
+    spread over several shards; filtered-out documents do not count.
+    """
     res = SourceResult()
     pending: list[tuple[str, str | None, bool]] = []
     pending_chars = 0
+    accepted_chars = 0
 
     def flush() -> None:
         nonlocal pending, pending_chars
@@ -184,6 +191,8 @@ def process_documents(
     for doc in docs:
         if max_docs is not None and res.docs_seen >= max_docs:
             break
+        if max_chars is not None and accepted_chars >= max_chars:
+            break
         res.docs_seen += 1
         text = doc.get("text") or ""
         meta = doc.get("metadata")
@@ -201,6 +210,7 @@ def process_documents(
             continue
         pending.append((text, stratum, is_val))
         pending_chars += len(text)
+        accepted_chars += len(text)
         if pending_chars >= batch_chars:
             flush()
             if budget.done:

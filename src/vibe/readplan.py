@@ -86,3 +86,23 @@ def plan_reads(source_key: str, total: int, n_shards: int,
         return items
 
     return spread(list(range(n_shards)), total, None, max_shards)
+
+
+def stackexchange_shares(strata: dict | None) -> dict[str, float]:
+    """Share of the Stack Exchange budget per site, mirroring the split
+    plan_reads makes for the reading: Stack Overflow at most 35%, the other
+    kept sites share the rest in proportion to their shards. Used as token
+    caps, so the order in which shards are read cannot starve a site."""
+    sites = {k: v for k, v in (strata or {}).items() if k in SE_ALLOWED_SITES}
+    so = sites.get("stackoverflow.com", [])
+    others = {k: v for k, v in sites.items() if k != "stackoverflow.com"}
+    if not so and not others:
+        return {}
+    share = {}
+    if so:
+        share["stackoverflow.com"] = SE_MAX_SHARE["stackoverflow.com"] if others else 1.0
+    n_other = sum(len(v) for v in others.values())
+    rest = 1.0 - share.get("stackoverflow.com", 0.0)
+    for site, shards in others.items():
+        share[site] = rest * len(shards) / n_other
+    return share
