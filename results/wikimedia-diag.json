@@ -1,0 +1,435 @@
+{
+  "shards": [
+    {
+      "shard": 24,
+      "docs": 471629,
+      "kept": 164788,
+      "kept_mb": 517.7,
+      "seconds": 292.3,
+      "wiki": {
+        "wikipedia.com": 471629
+      },
+      "namespace": {
+        "0": 254833,
+        "1": 81780,
+        "2": 66542,
+        "4": 44103,
+        "10": 8046,
+        "14": 5994
+      },
+      "bins": [
+        {
+          "from_doc": 0,
+          "docs": 25000,
+          "short": 8839,
+          "ok": 8832,
+          "kept_chars": 27842655,
+          "wiki_filter": 7232,
+          "low_alpha": 94,
+          "replacement_char": 3
+        },
+        {
+          "from_doc": 25000,
+          "docs": 25000,
+          "ok": 9269,
+          "kept_chars": 30562940,
+          "wiki_filter": 7365,
+          "short": 8314,
+          "low_alpha": 51,
+          "replacement_char": 1
+        },
+        {
+          "from_doc": 50000,
+          "docs": 25000,
+          "short": 8317,
+          "wiki_filter": 7295,
+          "ok": 9325,
+          "kept_chars": 30438324,
+          "low_alpha": 60,
+          "replacement_char": 3
+        },
+        {
+          "from_doc": 75000,
+          "docs": 25000,
+          "ok": 8629,
+          "kept_chars": 27807354,
+          "short": 8725,
+          "wiki_filter": 7523,
+          "low_alpha": 121,
+          "replacement_char": 2
+        },
+        {
+          "from_doc": 100000,
+          "docs": 25000,
+          "short": 8478,
+          "ok": 8532,
+          "kept_chars": 28162437,
+          "wiki_filter": 7838,
+          "low_alpha": 149,
+          "replacement_char": 3
+        },
+        {
+          "from_doc": 125000,
+          "docs": 25000,
+          "wiki_filter": 7515,
+          "ok": 8699,
+          "kept_chars": 26590440,
+          "short": 8705,
+          "low_alpha": 79,
+          "replacement_char": 2
+        },
+        {
+          "from_doc": 150000,
+          "docs": 25000,
+          "ok": 8202,
+          "kept_chars": 24505677,
+          "wiki_filter": 7170,
+          "short": 9502,
+          "low_alpha": 126
+        },
+        {
+          "from_doc": 175000,
+          "docs": 25000,
+          "ok": 8068,
+          "kept_chars": 24492190,
+          "low_alpha": 117,
+          "short": 9275,
+          "wiki_filter": 7537,
+          "replacement_char": 3
+        },
+        {
+          "from_doc": 200000,
+          "docs": 25000,
+          "wiki_filter": 8637,
+          "short": 7788,
+          "ok": 8363,
+          "kept_chars": 25373610,
+          "low_alpha": 208,
+          "replacement_char": 4
+        },
+        {
+          "from_doc": 225000,
+          "docs": 25000,
+          "ok": 8668,
+          "kept_chars": 27108457,
+          "wiki_filter": 7753,
+          "short": 8393,
+          "low_alpha": 182,
+          "replacement_char": 4
+        },
+        {
+          "from_doc": 250000,
+          "docs": 25000,
+          "ok": 9405,
+          "kept_chars": 29518252,
+          "wiki_filter": 7394,
+          "short": 8148,
+          "low_alpha": 52,
+          "replacement_char": 1
+        },
+        {
+          "from_doc": 275000,
+          "docs": 25000,
+          "short": 8560,
+          "wiki_filter": 7149,
+          "ok": 9233,
+          "kept_chars": 27008220,
+          "low_alpha": 57,
+          "replacement_char": 1
+        },
+        {
+          "from_doc": 300000,
+          "docs": 25000,
+          "ok": 9101,
+          "kept_chars": 28174908,
+          "wiki_filter": 6885,
+          "short": 8928,
+          "low_alpha": 83,
+          "replacement_char": 3
+        },
+        {
+          "from_doc": 325000,
+          "docs": 25000,
+          "wiki_filter": 7707,
+          "ok": 8933,
+          "kept_chars": 28826529,
+          "short": 8316,
+          "replacement_char": 2,
+          "low_alpha": 42
+        },
+        {
+          "from_doc": 350000,
+          "docs": 25000,
+          "ok": 8172,
+          "kept_chars": 26853372,
+          "short": 8406,
+          "wiki_filter": 8347,
+          "low_alpha": 73,
+          "replacement_char": 2
+        },
+        {
+          "from_doc": 375000,
+          "docs": 25000,
+          "ok": 8736,
+          "kept_chars": 27814624,
+          "wiki_filter": 8856,
+          "short": 7323,
+          "low_alpha": 83,
+          "replacement_char": 2
+        },
+        {
+          "from_doc": 400000,
+          "docs": 25000,
+          "ok": 8812,
+          "kept_chars": 27552733,
+          "wiki_filter": 7754,
+          "short": 8318,
+          "low_alpha": 114,
+          "replacement_char": 2
+        },
+        {
+          "from_doc": 425000,
+          "docs": 25000,
+          "wiki_filter": 8363,
+          "ok": 8142,
+          "kept_chars": 24588242,
+          "short": 8457,
+          "replacement_char": 4,
+          "low_alpha": 34
+        },
+        {
+          "from_doc": 450000,
+          "docs": 21629,
+          "ok": 7667,
+          "kept_chars": 24458056,
+          "wiki_filter": 6664,
+          "short": 7235,
+          "low_alpha": 60,
+          "replacement_char": 3
+        }
+      ]
+    },
+    {
+      "shard": 26,
+      "docs": 419063,
+      "kept": 166912,
+      "kept_mb": 502.9,
+      "seconds": 263.8,
+      "wiki": {
+        "wikipedia.com": 419063
+      },
+      "namespace": {
+        "0": 242120,
+        "2": 59169,
+        "1": 55089,
+        "4": 42353,
+        "10": 6524,
+        "14": 6395
+      },
+      "bins": [
+        {
+          "from_doc": 0,
+          "docs": 25000,
+          "ok": 10139,
+          "kept_chars": 30970637,
+          "wiki_filter": 6803,
+          "short": 8014,
+          "low_alpha": 44
+        },
+        {
+          "from_doc": 25000,
+          "docs": 25000,
+          "ok": 9682,
+          "kept_chars": 31515588,
+          "wiki_filter": 6658,
+          "short": 8563,
+          "low_alpha": 94,
+          "replacement_char": 3
+        },
+        {
+          "from_doc": 50000,
+          "docs": 25000,
+          "ok": 9367,
+          "kept_chars": 30479755,
+          "short": 8331,
+          "wiki_filter": 7227,
+          "low_alpha": 73,
+          "replacement_char": 2
+        },
+        {
+          "from_doc": 75000,
+          "docs": 25000,
+          "short": 8409,
+          "ok": 9470,
+          "kept_chars": 29678069,
+          "wiki_filter": 7032,
+          "replacement_char": 2,
+          "low_alpha": 87
+        },
+        {
+          "from_doc": 100000,
+          "docs": 25000,
+          "ok": 9844,
+          "kept_chars": 30499977,
+          "short": 8394,
+          "wiki_filter": 6734,
+          "low_alpha": 27,
+          "replacement_char": 1
+        },
+        {
+          "from_doc": 125000,
+          "docs": 25000,
+          "short": 7951,
+          "wiki_filter": 6520,
+          "ok": 10482,
+          "kept_chars": 32245170,
+          "low_alpha": 47
+        },
+        {
+          "from_doc": 150000,
+          "docs": 25000,
+          "ok": 10564,
+          "kept_chars": 31257509,
+          "short": 7611,
+          "wiki_filter": 6691,
+          "low_alpha": 131,
+          "replacement_char": 3
+        },
+        {
+          "from_doc": 175000,
+          "docs": 25000,
+          "ok": 10315,
+          "kept_chars": 30358940,
+          "short": 7866,
+          "wiki_filter": 6671,
+          "low_alpha": 147,
+          "replacement_char": 1
+        },
+        {
+          "from_doc": 200000,
+          "docs": 25000,
+          "short": 8118,
+          "wiki_filter": 5817,
+          "ok": 10998,
+          "kept_chars": 30657273,
+          "low_alpha": 67
+        },
+        {
+          "from_doc": 225000,
+          "docs": 25000,
+          "ok": 10729,
+          "kept_chars": 33227587,
+          "short": 7543,
+          "wiki_filter": 6612,
+          "low_alpha": 115,
+          "replacement_char": 1
+        },
+        {
+          "from_doc": 250000,
+          "docs": 25000,
+          "wiki_filter": 6773,
+          "short": 7766,
+          "ok": 10419,
+          "kept_chars": 31478945,
+          "low_alpha": 41,
+          "replacement_char": 1
+        },
+        {
+          "from_doc": 275000,
+          "docs": 25000,
+          "short": 8014,
+          "ok": 10283,
+          "kept_chars": 29852346,
+          "wiki_filter": 6602,
+          "low_alpha": 101
+        },
+        {
+          "from_doc": 300000,
+          "docs": 25000,
+          "ok": 9430,
+          "kept_chars": 26379394,
+          "short": 7984,
+          "wiki_filter": 7513,
+          "low_alpha": 69,
+          "replacement_char": 4
+        },
+        {
+          "from_doc": 325000,
+          "docs": 25000,
+          "wiki_filter": 6759,
+          "ok": 9910,
+          "kept_chars": 29127590,
+          "short": 8306,
+          "low_alpha": 23,
+          "replacement_char": 2
+        },
+        {
+          "from_doc": 350000,
+          "docs": 25000,
+          "ok": 9117,
+          "kept_chars": 26808852,
+          "short": 8653,
+          "wiki_filter": 7200,
+          "low_alpha": 27,
+          "replacement_char": 3
+        },
+        {
+          "from_doc": 375000,
+          "docs": 25000,
+          "wiki_filter": 7213,
+          "ok": 8982,
+          "kept_chars": 26563278,
+          "short": 8768,
+          "low_alpha": 37
+        },
+        {
+          "from_doc": 400000,
+          "docs": 19063,
+          "short": 6804,
+          "ok": 7181,
+          "kept_chars": 21816531,
+          "wiki_filter": 5056,
+          "replacement_char": 4,
+          "low_alpha": 18
+        }
+      ]
+    }
+  ],
+  "bytes_per_token": 3.55,
+  "usable_mb_per_shard": 510.29823050000005,
+  "estimated_tokens_b": 5.031109314788734,
+  "examples": [
+    {
+      "title": "User:Johnuniq/translate",
+      "context": ":\u0627\u0644\u06af\u0648:Convert2/test_case2, why it shows character \ufffd ? I checked fa:\u067e\u0648\u062f\u0645\u0627\u0646:Convert/data and it doesn'"
+    },
+    {
+      "title": "Talk:Slava Ukraini",
+      "context": "ts to the present and the more political his state\ufffdments become, the shakier and more questionable h"
+    },
+    {
+      "title": "User:Eyeballsac/sandbox",
+      "context": "chicken. Chicken, chicken chicken chicken: K(E) = \ufffd1kc + \ufffd2kin + \ufffd3kin+1 (1) chicken (c, h, i) \ufffd S \ufffd"
+    },
+    {
+      "title": "Talk:Otto von Bismarck/Archive 1",
+      "context": "his later years Bismarck liked to say that Prussia\ufffds wars against Austria and France had come about "
+    },
+    {
+      "title": "User:Sherwin35/sandbox",
+      "context": " Daily Mail article originated with Mr J Badcock. \ufffdSources and Excuses Adapted from paper emailed to"
+    },
+    {
+      "title": "User:Yasmeen.lomax/sandbox",
+      "context": "er:Yasmeen.lomax/sandbox\n\nAdults and the workplace\ufffd\nWhen you think of cyberbullying, you probably th"
+    },
+    {
+      "title": "Talk:Moses/Archive 4",
+      "context": "idence has been claimed to exist, confirming Moses\ufffd historicity and the essentials of his religious "
+    },
+    {
+      "title": "User:Sampathfernando/Moratu Maha Vidyalaya, Moratuwa",
+      "context": "start Buddhist schools they had no power to do so.\ufffdMr. M. J. C. Fernando felt the need to start a Bu"
+    }
+  ]
+}
