@@ -17,3 +17,5 @@ build/
 dist/
 runs/
 data/tok_sample/
+data/corpus/
+data/corpus_pilot/
