@@ -1,0 +1,38 @@
+{
+  "ngram": 13,
+  "include_train": false,
+  "sets": {
+    "hellaswag": {
+      "texts": 80180,
+      "ngrams": 4275111
+    },
+    "piqa": {
+      "texts": 9844,
+      "ngrams": 141708
+    },
+    "arc_easy": {
+      "texts": 17674,
+      "ngrams": 60373
+    },
+    "sciq": {
+      "texts": 13771,
+      "ngrams": 127522
+    },
+    "lambada": {
+      "texts": 5153,
+      "ngrams": 254591
+    },
+    "blimp": {
+      "texts": 134000,
+      "ngrams": 40040
+    },
+    "our_prompts": {
+      "texts": 10,
+      "ngrams": 0
+    }
+  },
+  "hashes": 3083617,
+  "file_mb": 24.7,
+  "seconds": 151.5,
+  "missing_sets": []
+}
