@@ -1,7 +1,7 @@
 {
   "results": {
     "8192": {
-      "seconds": 107.50088238716125,
+      "seconds": 111.45121574401855,
       "vocab": 8192,
       "rows": {
         "arxiv_abstracts": {
@@ -92,7 +92,7 @@
       "roundtrip_failures": 0
     },
     "16384": {
-      "seconds": 114.56155061721802,
+      "seconds": 113.1104507446289,
       "vocab": 16384,
       "rows": {
         "arxiv_abstracts": {
@@ -183,7 +183,7 @@
       "roundtrip_failures": 0
     },
     "32768": {
-      "seconds": 117.83718299865723,
+      "seconds": 115.641770362854,
       "vocab": 32768,
       "rows": {
         "arxiv_abstracts": {
