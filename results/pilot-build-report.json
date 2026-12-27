@@ -1,0 +1,477 @@
+{
+  "scale": 0.01,
+  "targets": {
+    "cccc": 7000000,
+    "youtube": 3000000,
+    "libretexts": 1500000,
+    "oercommons": 1000000,
+    "pressbooks": 1000000,
+    "doab": 500000,
+    "news": 750000,
+    "foodista": 125000,
+    "public_domain_review": 125000,
+    "stackexchange": 7000000,
+    "github_archive": 500000,
+    "ubuntu_irc": 500000,
+    "wikimedia": 7000000,
+    "pes2o": 3000000,
+    "arxiv_papers": 1500000,
+    "arxiv_abstracts": 500000,
+    "pubmed": 500000,
+    "stackv2_edu": 7500000,
+    "pre_1929_books": 2500000,
+    "project_gutenberg": 1000000,
+    "library_of_congress": 1000000
+  },
+  "totals": {
+    "train_tokens": 48868164,
+    "val_tokens": 7150984,
+    "val_bytes": 21234129,
+    "docs": 2384668
+  },
+  "groups": {
+    "web_spoken_edu": 15105576,
+    "qa_discussion": 8024737,
+    "reference": 7003403,
+    "science": 5521016,
+    "code": 7504101,
+    "books": 5709331
+  },
+  "sources": {
+    "cccc": {
+      "repo": "common-pile/cccc_filtered",
+      "revision": "03a3de5713a0bb23267d26724346508af0f25327",
+      "target_tokens": 7000000,
+      "train_tokens": 7000121,
+      "train_tokens_by_stratum": {
+        "null": 7000121
+      },
+      "val_tokens": 28541,
+      "val_bytes": 111243,
+      "docs_seen": 3171,
+      "shards_used": 24,
+      "drops": {
+        "short": 202,
+        "replacement_char": 2,
+        "contaminated": 1,
+        "stratum_full": 69
+      },
+      "seconds": 36.4
+    },
+    "youtube": {
+      "repo": "common-pile/youtube_filtered",
+      "revision": "dff8c8a54e98bce64c2e7ce9a8466c144c1cddd6",
+      "target_tokens": 3000000,
+      "train_tokens": 3000454,
+      "train_tokens_by_stratum": {
+        "null": 3000454
+      },
+      "val_tokens": 11098,
+      "val_bytes": 44526,
+      "docs_seen": 706,
+      "shards_used": 9,
+      "drops": {
+        "short": 18,
+        "replacement_char": 3,
+        "stratum_full": 14
+      },
+      "seconds": 16.9
+    },
+    "libretexts": {
+      "repo": "common-pile/libretexts_filtered",
+      "revision": "70388bca52b4a93515e14b1d56618fd7944988fd",
+      "target_tokens": 1500000,
+      "train_tokens": 1500750,
+      "train_tokens_by_stratum": {
+        "null": 1500750
+      },
+      "val_tokens": 1020,
+      "val_bytes": 4809,
+      "docs_seen": 866,
+      "shards_used": 1,
+      "drops": {
+        "low_alpha": 1,
+        "contaminated": 106,
+        "stratum_full": 130
+      },
+      "seconds": 10.3
+    },
+    "oercommons": {
+      "repo": "common-pile/oercommons_filtered",
+      "revision": "506b6159dadcbc0dc67611cea024eedb04232fb2",
+      "target_tokens": 1000000,
+      "train_tokens": 1011536,
+      "train_tokens_by_stratum": {
+        "null": 1011536
+      },
+      "val_tokens": 51590,
+      "val_bytes": 216239,
+      "docs_seen": 955,
+      "shards_used": 1,
+      "drops": {
+        "short": 78,
+        "replacement_char": 6,
+        "contaminated": 6,
+        "stratum_full": 73
+      },
+      "seconds": 7.1
+    },
+    "pressbooks": {
+      "repo": "common-pile/pressbooks_filtered",
+      "revision": "1a1d3b50d77f834370f8eb4c0d174668dd1676bb",
+      "target_tokens": 1000000,
+      "train_tokens": 1000221,
+      "train_tokens_by_stratum": {
+        "null": 1000221
+      },
+      "val_tokens": 15945,
+      "val_bytes": 60451,
+      "docs_seen": 2016,
+      "shards_used": 1,
+      "drops": {
+        "low_alpha": 4,
+        "short": 7,
+        "contaminated": 2,
+        "stratum_full": 501
+      },
+      "seconds": 7.7
+    },
+    "doab": {
+      "repo": "common-pile/doab_filtered",
+      "revision": "defb24ca72ef6aba6ce0228b669eec06dcfbffbc",
+      "target_tokens": 500000,
+      "train_tokens": 589622,
+      "train_tokens_by_stratum": {
+        "null": 589622
+      },
+      "val_tokens": 0,
+      "val_bytes": 0,
+      "docs_seen": 6,
+      "shards_used": 5,
+      "drops": {
+        "short": 1
+      },
+      "seconds": 4.9
+    },
+    "news": {
+      "repo": "common-pile/news_filtered",
+      "revision": "59aaa8f104e189e6fb8033f0ed319c5c343a03b1",
+      "target_tokens": 750000,
+      "train_tokens": 751077,
+      "train_tokens_by_stratum": {
+        "null": 751077
+      },
+      "val_tokens": 4574,
+      "val_bytes": 20026,
+      "docs_seen": 679,
+      "shards_used": 1,
+      "drops": {
+        "short": 8,
+        "stratum_full": 127
+      },
+      "seconds": 5.5
+    },
+    "foodista": {
+      "repo": "common-pile/foodista_filtered",
+      "revision": "bf2c7aaa2d32be1e7d4d4779a6017407236831de",
+      "target_tokens": 125000,
+      "train_tokens": 125197,
+      "train_tokens_by_stratum": {
+        "null": 125197
+      },
+      "val_tokens": 0,
+      "val_bytes": 0,
+      "docs_seen": 303,
+      "shards_used": 1,
+      "drops": {
+        "contaminated": 1,
+        "short": 1,
+        "stratum_full": 101
+      },
+      "seconds": 3.1
+    },
+    "public_domain_review": {
+      "repo": "common-pile/public_domain_review_filtered",
+      "revision": "efc7f21259d069a27d6ca3655f74fda969f82b01",
+      "target_tokens": 125000,
+      "train_tokens": 126598,
+      "train_tokens_by_stratum": {
+        "null": 126598
+      },
+      "val_tokens": 716,
+      "val_bytes": 2788,
+      "docs_seen": 191,
+      "shards_used": 1,
+      "drops": {
+        "short": 29,
+        "stratum_full": 74
+      },
+      "seconds": 2.6
+    },
+    "stackexchange": {
+      "repo": "common-pile/stackexchange_filtered",
+      "revision": "c0ac7373830c688a43fc12d1988c4b19ccd884ab",
+      "target_tokens": 7000000,
+      "train_tokens": 7000426,
+      "train_tokens_by_stratum": {
+        "stackoverflow.com": 2451136,
+        "blender.stackexchange.com": 569563,
+        "diy.stackexchange.com": 568763,
+        "islam.stackexchange.com": 569318,
+        "math.stackexchange.com": 1137616,
+        "sitecore.stackexchange.com": 569576,
+        "superuser.com": 569440,
+        "unix.stackexchange.com": 565014
+      },
+      "val_tokens": 1588094,
+      "val_bytes": 5210854,
+      "docs_seen": 363389,
+      "shards_used": 32,
+      "drops": {
+        "short": 7394,
+        "replacement_char": 267,
+        "stratum_full": 345753
+      },
+      "seconds": 708.4
+    },
+    "github_archive": {
+      "repo": "common-pile/github_archive_filtered",
+      "revision": "52282fe96670254bdc0d44dd718ee7a27210ee85",
+      "target_tokens": 500000,
+      "train_tokens": 500180,
+      "train_tokens_by_stratum": {
+        "null": 500180
+      },
+      "val_tokens": 3421,
+      "val_bytes": 10752,
+      "docs_seen": 1139,
+      "shards_used": 19,
+      "drops": {
+        "short": 378,
+        "license": 6,
+        "replacement_char": 1,
+        "stratum_full": 30
+      },
+      "seconds": 10.0
+    },
+    "ubuntu_irc": {
+      "repo": "common-pile/ubuntu_irc_filtered",
+      "revision": "84f88c986584f11d672befab542fa4d5123f3e8f",
+      "target_tokens": 500000,
+      "train_tokens": 524131,
+      "train_tokens_by_stratum": {
+        "null": 524131
+      },
+      "val_tokens": 143633,
+      "val_bytes": 348980,
+      "docs_seen": 102,
+      "shards_used": 3,
+      "drops": {
+        "short": 16,
+        "stratum_full": 4
+      },
+      "seconds": 5.8
+    },
+    "wikimedia": {
+      "repo": "common-pile/wikimedia_filtered",
+      "revision": "0641bb84bd9b7162bcddf8be7836822161a9a342",
+      "target_tokens": 7000000,
+      "train_tokens": 7003403,
+      "train_tokens_by_stratum": {
+        "null": 7003403
+      },
+      "val_tokens": 14695,
+      "val_bytes": 49771,
+      "docs_seen": 1230626,
+      "shards_used": 24,
+      "drops": {
+        "short": 489879,
+        "wiki_filter": 710809,
+        "low_alpha": 1296,
+        "replacement_char": 23406,
+        "stratum_full": 227
+      },
+      "seconds": 710.8
+    },
+    "pes2o": {
+      "repo": "common-pile/pes2o_filtered",
+      "revision": "297747513bfb0ff1fbf61ddad3b03319d0f04597",
+      "target_tokens": 3000000,
+      "train_tokens": 3000573,
+      "train_tokens_by_stratum": {
+        "null": 3000573
+      },
+      "val_tokens": 26220,
+      "val_bytes": 103983,
+      "docs_seen": 433,
+      "shards_used": 24,
+      "drops": {
+        "license": 1,
+        "replacement_char": 7,
+        "stratum_full": 12
+      },
+      "seconds": 24.0
+    },
+    "arxiv_papers": {
+      "repo": "common-pile/arxiv_papers_filtered",
+      "revision": "033cf7f53f9b348deec868c1a5a48484f3ee9e52",
+      "target_tokens": 1500000,
+      "train_tokens": 1514463,
+      "train_tokens_by_stratum": {
+        "null": 1514463
+      },
+      "val_tokens": 0,
+      "val_bytes": 0,
+      "docs_seen": 80,
+      "shards_used": 8,
+      "drops": {
+        "stratum_full": 14
+      },
+      "seconds": 20.2
+    },
+    "arxiv_abstracts": {
+      "repo": "common-pile/arxiv_abstracts_filtered",
+      "revision": "dc1ceab4755eb037ec61e49cf1350dab7ceee6e7",
+      "target_tokens": 500000,
+      "train_tokens": 500216,
+      "train_tokens_by_stratum": {
+        "null": 500216
+      },
+      "val_tokens": 4405,
+      "val_bytes": 17651,
+      "docs_seen": 2935,
+      "shards_used": 2,
+      "drops": {
+        "short": 165,
+        "stratum_full": 605
+      },
+      "seconds": 6.3
+    },
+    "pubmed": {
+      "repo": "common-pile/pubmed_filtered",
+      "revision": "c156f0569a92d8f2edc33cebe1f72f7d3e1cae84",
+      "target_tokens": 500000,
+      "train_tokens": 505764,
+      "train_tokens_by_stratum": {
+        "null": 505764
+      },
+      "val_tokens": 0,
+      "val_bytes": 0,
+      "docs_seen": 47,
+      "shards_used": 17,
+      "drops": {
+        "stratum_full": 1
+      },
+      "seconds": 8.5
+    },
+    "stackv2_edu": {
+      "repo": "common-pile/stackv2_edu_filtered",
+      "revision": "c354dbe88469a1153e97c6a63ac50591849654de",
+      "target_tokens": 7500000,
+      "train_tokens": 7504101,
+      "train_tokens_by_stratum": {
+        "C": 526417,
+        "C#": 225114,
+        "C++": 525254,
+        "Go": 377397,
+        "Java": 600313,
+        "JavaScript": 1084641,
+        "Markdown": 151344,
+        "PHP": 301210,
+        "Python": 2408973,
+        "Ruby": 151742,
+        "Rust": 375605,
+        "Shell": 151135,
+        "Swift": 78680,
+        "TypeScript": 546276
+      },
+      "val_tokens": 5257032,
+      "val_bytes": 15032056,
+      "docs_seen": 776991,
+      "shards_used": 58,
+      "drops": {
+        "license": 16809,
+        "short": 30401,
+        "stratum_full": 716406,
+        "replacement_char": 339,
+        "generated_or_vendor": 4633,
+        "contaminated": 3
+      },
+      "seconds": 1839.4
+    },
+    "pre_1929_books": {
+      "repo": "common-pile/pre_1929_books_filtered",
+      "revision": "23f9d96dbb1db3324bbc9fbfe1f8299cc799c4d1",
+      "target_tokens": 2500000,
+      "train_tokens": 2884336,
+      "train_tokens_by_stratum": {
+        "null": 2884336
+      },
+      "val_tokens": 0,
+      "val_bytes": 0,
+      "docs_seen": 23,
+      "shards_used": 24,
+      "drops": {
+        "contaminated": 1
+      },
+      "seconds": 23.2
+    },
+    "project_gutenberg": {
+      "repo": "common-pile/project_gutenberg_filtered",
+      "revision": "3cdf6879c807f4e4e063f2ceb23bc268d8c29ab7",
+      "target_tokens": 1000000,
+      "train_tokens": 1823065,
+      "train_tokens_by_stratum": {
+        "null": 1823065
+      },
+      "val_tokens": 0,
+      "val_bytes": 0,
+      "docs_seen": 3,
+      "shards_used": 15,
+      "drops": {
+        "contaminated": 1
+      },
+      "seconds": 13.0
+    },
+    "library_of_congress": {
+      "repo": "common-pile/library_of_congress_filtered",
+      "revision": "56725c7aa1bb320703e22eb5f42903173d5bac3d",
+      "target_tokens": 1000000,
+      "train_tokens": 1001930,
+      "train_tokens_by_stratum": {
+        "null": 1001930
+      },
+      "val_tokens": 0,
+      "val_bytes": 0,
+      "docs_seen": 7,
+      "shards_used": 24,
+      "drops": {},
+      "seconds": 8.8
+    }
+  },
+  "tokenizer": "commonpile-16384.json",
+  "under_95_percent": [],
+  "seconds_per_million_tokens": {
+    "cccc": 5.2,
+    "youtube": 5.6,
+    "libretexts": 6.9,
+    "oercommons": 7.0,
+    "pressbooks": 7.7,
+    "doab": 8.3,
+    "news": 7.3,
+    "foodista": 24.8,
+    "public_domain_review": 20.5,
+    "stackexchange": 101.2,
+    "github_archive": 20.0,
+    "ubuntu_irc": 11.1,
+    "wikimedia": 101.5,
+    "pes2o": 8.0,
+    "arxiv_papers": 13.3,
+    "arxiv_abstracts": 12.6,
+    "pubmed": 16.8,
+    "stackv2_edu": 245.1,
+    "pre_1929_books": 8.0,
+    "project_gutenberg": 7.1,
+    "library_of_congress": 8.8
+  }
+}

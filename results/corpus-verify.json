@@ -1,0 +1,326 @@
+{
+  "scale": 0.01,
+  "checks": [
+    {
+      "name": "all 21 sources present",
+      "ok": true,
+      "detail": "21 present"
+    },
+    {
+      "name": "train total matches the sum over sources",
+      "ok": true,
+      "detail": "48,868,164"
+    },
+    {
+      "name": "val total matches the sum over sources",
+      "ok": true,
+      "detail": "7,150,984"
+    },
+    {
+      "name": "val byte count present (bits-per-byte denominator)",
+      "ok": true,
+      "detail": "21,234,129 bytes"
+    },
+    {
+      "name": "all train shards exist on disk",
+      "ok": true,
+      "detail": "21 shards, 0 missing"
+    },
+    {
+      "name": "train total matches the shard files",
+      "ok": true,
+      "detail": "48,868,164 on disk vs 48,868,164 in meta"
+    },
+    {
+      "name": "all val shards exist on disk",
+      "ok": true,
+      "detail": "14 shards, 0 missing"
+    },
+    {
+      "name": "val total matches the shard files",
+      "ok": true,
+      "detail": "7,150,984 on disk vs 7,150,984 in meta"
+    },
+    {
+      "name": "cccc near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "youtube near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "libretexts near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "oercommons near target",
+      "ok": true,
+      "detail": "101%"
+    },
+    {
+      "name": "pressbooks near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "doab near target",
+      "ok": false,
+      "detail": "118%"
+    },
+    {
+      "name": "news near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "foodista near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "public_domain_review near target",
+      "ok": true,
+      "detail": "101%"
+    },
+    {
+      "name": "stackexchange near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "github_archive near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "ubuntu_irc near target",
+      "ok": true,
+      "detail": "105%"
+    },
+    {
+      "name": "wikimedia near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "pes2o near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "arxiv_papers near target",
+      "ok": true,
+      "detail": "101%"
+    },
+    {
+      "name": "arxiv_abstracts near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "pubmed near target",
+      "ok": true,
+      "detail": "101%"
+    },
+    {
+      "name": "stackv2_edu near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "pre_1929_books near target",
+      "ok": false,
+      "detail": "115%"
+    },
+    {
+      "name": "project_gutenberg near target",
+      "ok": false,
+      "detail": "182%"
+    },
+    {
+      "name": "library_of_congress near target",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "name": "group web_spoken_edu near 0.30% of the budget",
+      "ok": true,
+      "detail": "0.30%"
+    },
+    {
+      "name": "group qa_discussion near 0.16% of the budget",
+      "ok": true,
+      "detail": "0.16%"
+    },
+    {
+      "name": "group reference near 0.14% of the budget",
+      "ok": true,
+      "detail": "0.14%"
+    },
+    {
+      "name": "group science near 0.11% of the budget",
+      "ok": true,
+      "detail": "0.11%"
+    },
+    {
+      "name": "group code near 0.15% of the budget",
+      "ok": true,
+      "detail": "0.15%"
+    },
+    {
+      "name": "group books near 0.09% of the budget",
+      "ok": true,
+      "detail": "0.11%"
+    },
+    {
+      "name": "shard cccc/train/cccc_000.bin",
+      "ok": true,
+      "detail": "7,000,121 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard youtube/train/youtube_000.bin",
+      "ok": true,
+      "detail": "3,000,454 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard libretexts/train/libretexts_000.bin",
+      "ok": true,
+      "detail": "1,500,750 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard oercommons/train/oercommons_000.bin",
+      "ok": true,
+      "detail": "1,011,536 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard pressbooks/train/pressbooks_000.bin",
+      "ok": true,
+      "detail": "1,000,221 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard doab/train/doab_000.bin",
+      "ok": true,
+      "detail": "589,622 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard news/train/news_000.bin",
+      "ok": true,
+      "detail": "751,077 tokens, max id 16381, EOS present"
+    },
+    {
+      "name": "shard foodista/train/foodista_000.bin",
+      "ok": true,
+      "detail": "125,197 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard public_domain_review/train/public_domain_review_000.bin",
+      "ok": true,
+      "detail": "126,598 tokens, max id 16372, EOS present"
+    },
+    {
+      "name": "shard stackexchange/train/stackexchange_000.bin",
+      "ok": true,
+      "detail": "7,000,426 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard github_archive/train/github_archive_000.bin",
+      "ok": true,
+      "detail": "500,180 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard ubuntu_irc/train/ubuntu_irc_000.bin",
+      "ok": true,
+      "detail": "524,131 tokens, max id 16380, EOS present"
+    },
+    {
+      "name": "shard wikimedia/train/wikimedia_000.bin",
+      "ok": true,
+      "detail": "7,003,403 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard pes2o/train/pes2o_000.bin",
+      "ok": true,
+      "detail": "3,000,573 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard arxiv_papers/train/arxiv_papers_000.bin",
+      "ok": true,
+      "detail": "1,514,463 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard arxiv_abstracts/train/arxiv_abstracts_000.bin",
+      "ok": true,
+      "detail": "500,216 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard pubmed/train/pubmed_000.bin",
+      "ok": true,
+      "detail": "505,764 tokens, max id 16382, EOS present"
+    },
+    {
+      "name": "shard stackv2_edu/train/stackv2_edu_000.bin",
+      "ok": true,
+      "detail": "7,504,101 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard pre_1929_books/train/pre_1929_books_000.bin",
+      "ok": true,
+      "detail": "2,884,336 tokens, max id 16383, EOS present"
+    },
+    {
+      "name": "shard project_gutenberg/train/project_gutenberg_000.bin",
+      "ok": true,
+      "detail": "1,823,065 tokens, max id 16380, EOS present"
+    },
+    {
+      "name": "shard library_of_congress/train/library_of_congress_000.bin",
+      "ok": true,
+      "detail": "1,001,930 tokens, max id 16377, EOS present"
+    },
+    {
+      "name": "train stream size matches meta",
+      "ok": true,
+      "detail": "48,868,164"
+    },
+    {
+      "name": "val stream size matches meta",
+      "ok": true,
+      "detail": "7,150,984"
+    },
+    {
+      "name": "validation batches readable",
+      "ok": true,
+      "detail": "((2, 2048), (2, 2048))"
+    },
+    {
+      "name": "PackedLoader yields inputs and shifted targets",
+      "ok": true,
+      "detail": "(2, 2048)"
+    },
+    {
+      "name": "tokens per byte in a sane range",
+      "ok": true,
+      "detail": "0.337"
+    }
+  ],
+  "warnings": [],
+  "totals": {
+    "train_tokens": 48868164,
+    "val_tokens": 7150984,
+    "val_bytes": 21234129,
+    "docs": 2384668
+  },
+  "groups": {
+    "web_spoken_edu": 15105576,
+    "qa_discussion": 8024737,
+    "reference": 7003403,
+    "science": 5521016,
+    "code": 7504101,
+    "books": 5709331
+  },
+  "passed": 58
+}
