@@ -135,10 +135,44 @@ def test_process_caps_a_dominant_stratum(tok, tmp_path):
                             batch_chars=1, val_permille=0)
     doc_tokens = len(encode_documents(tok, [GOOD])[0])
     so = res.strata_tokens["stackoverflow.com"]
-    diy = res.strata_tokens["diy.stackexchange.com"]
     assert so <= 0.35 * 6000 + doc_tokens
-    assert diy > so
     assert res.drops["stratum_full"] > 0
+
+
+def test_process_stops_reading_once_a_capped_stratum_is_full(tok, tmp_path):
+    # shards hold one stratum each: once the cap is full, the rest of the
+    # shard is waste and must not be scanned
+    docs = [make_doc(i, license=CC_BY_SA, site="stackoverflow.com") for i in range(200)]
+    tw, vw = writers(tmp_path)
+    budget = StratumBudget(6000, caps={"stackoverflow.com": 0.35})  # ~2,100 tokens
+    res = process_documents("stackexchange", docs, tok, budget, tw, vw,
+                            batch_chars=1, val_permille=0)
+    doc_tokens = len(encode_documents(tok, [GOOD])[0])
+    assert res.train_tokens >= 2100 and res.train_tokens < 2100 + doc_tokens
+    assert res.docs_seen < 30                    # a few documents, not all 200
+    assert res.drops["stratum_full"] <= 1
+
+
+def test_process_drops_unknown_strata_but_keeps_scanning(tok, tmp_path):
+    # an exclusive budget drops documents of strata outside its caps, but a
+    # mixed shard may hold wanted documents further in, so it scans on
+    docs = [make_doc(i, license=CC_BY, language="Go") for i in range(5)]
+    docs += [make_doc(100 + i, license=CC_BY, language="Python") for i in range(40)]
+    tw, vw = writers(tmp_path)
+    budget = StratumBudget(6000, caps={"Python": 0.6, "JavaScript": 0.4}, exclusive=True)
+    res = process_documents("stackv2_edu", docs, tok, budget, tw, vw,
+                            batch_chars=1, val_permille=0)
+    assert res.drops["stratum_full"] >= 5        # every Go document dropped
+    assert res.train_tokens >= 3600              # Python filled its share
+    assert res.docs_seen < 45                    # stopped once Python was full
+
+
+def test_process_stops_at_the_budget_even_without_strata(tok, tmp_path):
+    docs = [make_doc(i) for i in range(50)]
+    tw, vw = writers(tmp_path)
+    res = process_documents("news", docs, tok, StratumBudget(1500), tw, vw,
+                            batch_chars=1, val_permille=0)
+    assert res.reached_budget and res.docs_seen < 20
 
 
 def test_collect_text_filters_stops_and_skips_validation_documents():

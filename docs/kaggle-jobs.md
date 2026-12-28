@@ -92,6 +92,11 @@ Run the same notebook until it prints `Nothing to do`. Each session
 uploads every source it finishes and skips uploaded sources next time; a
 source that was mid-flight when the session ended simply restarts.
 
+The driver builds the slowest sources first (from the pilot
+measurements) and stops before starting a source that would not finish
+in the session, so a session ends cleanly with everything it completed
+already uploaded.
+
 ```python
 !python scripts/build_corpus.py --pull --upload --hf-repo <you>/corpus
 !python scripts/kaggle_commit.py results -m "corpus build progress (7b.5)"
@@ -99,7 +104,9 @@ source that was mid-flight when the session ended simply restarts.
 
 A bad token or a missing repo stops the job in seconds, before any
 streaming. The shards go to the private `<you>/corpus` dataset; nothing
-large enters GitHub.
+large enters GitHub. Expected total: about 10-14 hours, roughly 2
+sessions at the fixed driver rates (the pilot's raw rates were inflated
+by the over-read that has since been removed).
 
 ## Job 6 - verify (CPU, downloads the corpus once)
 

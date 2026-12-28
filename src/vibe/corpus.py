@@ -158,9 +158,12 @@ def process_documents(
 ) -> SourceResult:
     """Filter, tokenize and write documents until the budget is reached.
 
-    max_chars stops the intake once that many characters of accepted
-    documents (train or validation) have been read, so a source can be
+    Stops reading as soon as the budget is full, and as soon as a capped
+    stratum's share is full (shards hold one stratum each, so the rest of
+    such a shard is waste). max_chars stops the intake once that many
+    characters of accepted documents have been read, so a source can be
     spread over several shards; filtered-out documents do not count.
+    Validation documents follow the same filters but bypass the budget.
     """
     res = SourceResult()
     pending: list[tuple[str, str | None, bool]] = []
@@ -193,6 +196,8 @@ def process_documents(
             break
         if max_chars is not None and accepted_chars >= max_chars:
             break
+        if budget.done:
+            break
         res.docs_seen += 1
         text = doc.get("text") or ""
         meta = doc.get("metadata")
@@ -200,13 +205,19 @@ def process_documents(
         if not keep:
             res.drops[reason] += 1
             continue
+        stratum = stratum_of(source, meta)
+        if not budget.wants(stratum):
+            res.drops["stratum_full"] += 1
+            # Shards are homogeneous (one site or language each): once that
+            # stratum's cap is full the rest of the shard is waste, so stop
+            # reading instead of scanning it. An unknown stratum in a mixed
+            # shard may still be followed by wanted documents, so scan on.
+            if stratum is not None and stratum in budget.caps:
+                break
+            continue
+        is_val = is_val_doc(doc_key(doc), val_permille)
         if blocklist is not None and blocklist(text):
             res.drops["contaminated"] += 1
-            continue
-        stratum = stratum_of(source, meta)
-        is_val = is_val_doc(doc_key(doc), val_permille)
-        if not is_val and not budget.wants(stratum):
-            res.drops["stratum_full"] += 1
             continue
         pending.append((text, stratum, is_val))
         pending_chars += len(text)

@@ -192,3 +192,25 @@ Design decisions
   proportion to their shards.
 - Reads: each source's quota is split equally over up to 24 random
   shards, each read from its start. Caps are enforced by per-shard quotas.
+## Pilot build and tokenizer results (7b.5, 2026-12-27)
+- Tokenizer: the 16k candidate is kept. On the held-out mix sample: 8k needs
+  8.8% more tokens than 16k; 32k packs 6.0% fewer but would put 28.6% of the
+  50M parameters into embeddings (16k: 16.7%). Zero round-trip failures.
+- Blocklist: all six eval sets covered; about 4.9M blocked 13-grams
+  (24.7 MB). BLiMP contributes few hashes: its sentences are shorter than
+  13 words, a known limit of the method.
+- wikimedia: about 5.03B usable tokens estimated (the mix needs 0.70B), and
+  usable text is spread evenly through each shard; 35-40% of documents pass
+  the filters (two thirds of the rest are too short or not namespace 0).
+- Pilot build at 1% (48.9M tokens): all 21 sources reached their target;
+  verification 58/61 checks (the 3 failures are books overshooting a tiny
+  budget by one document; irrelevant at full scale).
+- Inefficiencies the pilot exposed, now fixed in the driver: a source kept
+  reading planned shards after its stratum caps were full (92-95% of scanned
+  documents discarded for stackv2_edu and stackexchange); the expensive
+  blocklist hashing ran before the cheap budget check; plain sources spread
+  reads over 24 shards (now 6 - the pilot showed usable text is spread
+  evenly); sources are now built slowest-first and the driver stops before
+  starting a source that would not finish in the session (--max-hours).
+- Full-build estimate after the fixes: roughly 10-14 hours, about 2 Kaggle
+  sessions (measured pilot rates minus the discarded over-read).

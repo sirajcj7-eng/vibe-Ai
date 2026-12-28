@@ -176,6 +176,15 @@ def main() -> int:
         # about 0.28 for the real 16k tokenizer; anything near 0 or above 1
         # means the byte count is broken (1.0 is one token per byte)
         check("tokens per byte in a sane range", 0.1 < tpb < 1.0, f"{tpb:.3f}")
+        train_total = meta["totals"]["train_tokens"]
+        if train_total > 10_000_000:
+            ratio = meta["totals"]["val_tokens"] / train_total
+            # the validation split is 0.5% of documents by hash; a share far
+            # above that means a source was over-read after its budget filled
+            check("validation share is about 0.5% of train", 0.002 < ratio < 0.02,
+                  f"{ratio:.3%}")
+        else:
+            warn("corpus too small for the validation-share check")
     except Exception as e:
         check("loader dry run", False, str(e)[:200])
 

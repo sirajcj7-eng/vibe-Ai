@@ -71,7 +71,11 @@ def process_source(src, info: dict, tokens_target: int, tok, blocklist,
             print(f"  warning: {src.key} mixed shards {mixed}, probe errors {errors}")
 
     quota_chars = int(tokens_target * BYTES_PER_TOKEN * READ_MARGIN)
-    items = plan_reads(src.key, quota_chars, n_shards, strata, seed=0)
+    # Stratified sources need many shards (one site or language each); plain
+    # sources need few, because every shard read streams the whole shard and
+    # the pilot showed their usable text is spread evenly through it
+    max_shards = 24 if src.key in STRATA_SOURCES else 6
+    items = plan_reads(src.key, quota_chars, n_shards, strata, max_shards=max_shards, seed=0)
     budget = build_budget(src.key, tokens_target, strata)
     train_w = TokenShardWriter(root, f"{src.key}/train", src.key)
     val_w = TokenShardWriter(root, f"{src.key}/val", src.key)
@@ -109,6 +113,19 @@ def process_source(src, info: dict, tokens_target: int, tok, blocklist,
     }
 
 
+def pilot_speed() -> dict[str, float]:
+    """Seconds per million tokens measured by the pilot build, if its report
+    is in the repo. Used to build the slowest sources first and to estimate
+    whether a source still fits into the session."""
+    path = ROOT / "results" / "pilot-build-report.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("seconds_per_million_tokens", {})
+    except Exception:
+        return {}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", type=Path, default=ROOT / "data" / "commonpile_plan.yaml")
@@ -128,6 +145,9 @@ def main() -> int:
     ap.add_argument("--pull", action="store_true",
                     help="fetch meta.json and build_state.json from the hub before starting")
     ap.add_argument("--force", action="store_true", help="rebuild sources marked done")
+    ap.add_argument("--max-hours", type=float, default=9.5,
+                    help="stop before starting a source that would not finish "
+                         "within this many hours (Kaggle sessions last 12)")
     args = ap.parse_args()
 
     if (args.upload or args.pull) and not args.hf_repo:
@@ -174,6 +194,7 @@ def main() -> int:
     state = load_state(root)
 
     wanted = {k.strip() for k in args.sources.split(",") if k.strip()}
+    speed = pilot_speed()
     todo = []
     for src in SOURCES:
         if wanted and src.key not in wanted:
@@ -185,10 +206,20 @@ def main() -> int:
         print(f"Nothing to do: every requested source is done. "
               f"{meta['totals']['train_tokens']:,} train tokens so far.")
         return 0
+    # slowest first: a session that ends early must lose the cheap sources,
+    # never the expensive ones it already spent hours on
+    todo.sort(key=lambda s: -speed.get(s.key, 0.0))
 
+    t_start = time.time()
     print(f"Building {len(todo)} source(s){' with upload' if args.upload else ''}\n")
     finished, short = [], []
     for src in todo:
+        eta_h = speed.get(src.key, 0.0) * targets[src.key] / 1e6 / 3600
+        elapsed_h = (time.time() - t_start) / 3600
+        if finished and elapsed_h + max(eta_h, 0.25) > args.max_hours:
+            print(f"\nStopping before {src.key}: about {eta_h:.1f} h left for it but only "
+                  f"{args.max_hours - elapsed_h:.1f} h of session. Run the same command again.")
+            break
         try:
             result = process_source(src, plan[src.key], targets[src.key],
                                     tok, blocklist, root)

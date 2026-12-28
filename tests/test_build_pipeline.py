@@ -243,11 +243,14 @@ def test_a_missing_blocklist_stops_the_real_build_but_not_the_pilot(tmp_path, mo
     install_fake_hub(monkeypatch)
     base = ["--tokenizer", str(tok_path), "--blocklist", str(tmp_path / "none.npy"),
             "--sources", "news"]
+    leaked = ROOT / "results" / "pilot-build-report.json"
+    before = leaked.stat().st_mtime if leaked.exists() else None
     assert run("build_corpus.py", ["--root", str(tmp_path / "full"), *base]) != 0
     assert not (tmp_path / "full" / "meta.json").exists()
     assert run("build_corpus.py", ["--root", str(tmp_path / "pilot"), "--pilot", *base,
                                    "--report", str(tmp_path / "pilot.json")]) == 0
-    assert not (ROOT / "results" / "pilot-build-report.json").exists()   # nothing leaks into the repo
+    # the repo's real pilot report (if present) must be untouched by the test
+    assert (leaked.stat().st_mtime if leaked.exists() else None) == before
 
 
 def test_wikimedia_diagnostic_saves_its_numbers(tmp_path, monkeypatch):
